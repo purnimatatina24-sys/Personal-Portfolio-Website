@@ -277,7 +277,6 @@ function ProjectsPage({ dbProjects, loadingProjects }) {
                     </a>
                   )}
 
-                  {/* Dynamic Frontend and Backend Code buttons from the database */}
                   {p.title === "Student List Application" ? (
                     <>
                       {p.frontendUrl && (
@@ -501,13 +500,12 @@ function ContactPage() {
   );
 }
 
-// --- MAIN APP COMPONENT ---
 function App() {
   const [dbProjects, setDbProjects] = useState([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/projects')
+    fetch('https://personal-portfolio-backend-hlcr.onrender.com/api/projects')
       .then((res) => res.json())
       .then((data) => {
         setDbProjects(data);
