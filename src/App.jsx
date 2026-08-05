@@ -505,7 +505,7 @@ function App() {
   const [loadingProjects, setLoadingProjects] = useState(true);
 
   useEffect(() => {
-    fetch('https://personal-portfolio-backend-hlcr.onrender.com')
+    fetch('https://personal-portfolio-backend-hlcr.onrender.com/')
       .then((res) => res.json())
       .then((data) => {
         setDbProjects(data);
