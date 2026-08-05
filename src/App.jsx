@@ -53,7 +53,7 @@ const initialCertifications = [
   }
 ];
 
-function HomePage() {
+function HomePage({ dbProjects }) {
   return (
     <div className="page-container">
       <div className="bento-card hero-bento" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -105,7 +105,9 @@ function HomePage() {
             textAlign: 'center',
             transition: 'all 0.3s ease'
           }}>
-            <span className="stat-num" style={{ color: '#00d2ff', fontSize: '1.8rem', fontWeight: 'bold' }}>3+</span>
+            <span className="stat-num" style={{ color: '#00d2ff', fontSize: '1.8rem', fontWeight: 'bold' }}>
+              {dbProjects.length > 0 ? `${dbProjects.length}+` : '3+'}
+            </span>
             <span className="stat-label" style={{ display: 'block', fontSize: '0.85rem', color: '#94a3b8', marginTop: '4px' }}>Projects</span>
           </div>
 
@@ -552,7 +554,7 @@ function App() {
       {/* PAGE ROUTES */}
       <main className="bento-container">
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage dbProjects={dbProjects} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/projects" element={<ProjectsPage dbProjects={dbProjects} loadingProjects={loadingProjects} />} />
